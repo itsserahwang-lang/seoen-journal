@@ -24,6 +24,7 @@
 
 ## 4. momentum/YYYY-MM-DD.html
 `<div class="sh sub"><h2><span class="l-en">Momentum Rotation Brief · 날짜</span><span class="l-ko">모멘텀 로테이션 브리핑 · 날짜</span></h2></div>` / `<div class="disc">` 규칙 기반 정보 정리·투자 권유 아님·실시간 시세 확인 안내 / 신호등 한 줄 `<p class="lead">` / 섹터 Top 3 표 / 선별 종목 표(종목(티커) | 시장 | 섹터 | 전일 종가 | 1M·3M | 신고가 대비 | 편입일·기준가 | 기준가 대비 | 상태(유지/주의/교체 신호/이익 실현 검토) | 규칙상 비중) / 오늘의 액션 체크(신호 없으면 "변경 없음") / 대기 후보 2~3개 / 오늘의 투자 용어 1개 / 출처 링크(`<a class="read">`). 표는 `<div class="tbl"><table>`, 머리글도 영·한 쌍.
+- **Integrated View(통합 인사이트) — 필수 (2026-12-02 추가):** 오늘의 액션 체크 바로 위에 `<section class="iv">`(`.ins > .row(h3 + p.lead)`) 3~4행 — 국면(거시·정책과 신호등의 관계) / 팩터 해석(모멘텀·방어주·반전 국면 등 왜 오늘 이렇게 움직였는지) / 리스크·규칙 설계 메모(규칙 자체는 바꾸지 않고 논의용으로만). 끝에 "편집자(AI)의 분석, 투자 권유 아님" note. 숫자는 이 페이지에서 확인된 값만.
 - momentum/index.json 맨 앞: `{"date":"YYYY-MM-DD"}`
 
 ## 알림
