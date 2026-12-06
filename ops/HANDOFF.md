@@ -4,13 +4,15 @@
 
 - 공개 주소: https://itsserahwang-lang.github.io/seoen-journal/
 - 저장소: https://github.com/itsserahwang-lang/seoen-journal
-- 규칙(필독): `ops/README.md`(공통 발행 절차 G0–G5) + 폴더별 사양 `ops/issues.md`, `ops/econ.md`, `ops/momentum.md`, `ops/retail.md`, `ops/fragrance.md`, `ops/editorial.md`
+- 규칙(필독): `ops/README.md`(공통 발행 절차 G0–G5) + 폴더별 사양 `ops/issues.md`, `ops/econ.md`, `ops/momentum.md`, `ops/retail.md`, `ops/fragrance.md`, `ops/editorial.md`, `ops/trend.md`, `ops/letters.md`
 
 ## 1. 사이트 구조 한눈에
 
 | 폴더 | 내용 | 주기 | 사양 |
 |---|---|---|---|
-| `issues/` | 데일리 뷰티 브리핑(11개 패널) | 매일 | ops/issues.md |
+| `issues/` | 데일리 산업 브리핑(5개 탭) — **Claude 담당** | 매일 05:46 | ops/issues.md |
+| `trend/` | 데일리 Trend Edit — **ChatGPT 담당** | 매일 09:00 | ops/trend.md |
+| `letters/` | 주간 Brand Letters(뉴스레터 정리) | 수요일 | ops/letters.md |
 | `econ/` | Economy 탭(공개용 경제 브리핑) | 평일 | ops/econ.md |
 | `momentum/` | Stocks 탭 아래 모멘텀 브리핑 | 평일 | ops/momentum.md |
 | `retail/` | Retail Rank(5개 채널) | 일요일 | ops/retail.md |
@@ -60,4 +62,7 @@
 
 ## 6. ChatGPT에 붙여 넣을 시작 프롬프트 (예시)
 
-> 너는 내 GitHub 저장소 itsserahwang-lang/seoen-journal 의 정적 사이트 'SEOEN Journal'을 이어서 발행하는 편집자야. 먼저 ops/HANDOFF.md, ops/README.md, 그리고 오늘 작업 폴더의 ops/<폴더>.md 를 읽고 규칙을 그대로 따라. 직전 호 파일의 마크업을 그대로 따라서 오늘 날짜(한국 시간) 새 파일과 index.json 항목을 만들어. 숫자·가격은 원문을 직접 확인한 값만 쓰고, 확인 못 한 칸은 비워. 완성되면 그 폴더만 main 에 커밋·푸시하고, 결과를 ops/<폴더>.md 의 '알림' 형식으로 요약해 줘.
+> **담당 분리(2026-12-06):** ChatGPT는 `trend/` 폴더만 발행합니다. `issues/`(산업 브리핑)는 Claude 담당이라 쓰지 않습니다.
+
+
+> 너는 내 GitHub 저장소 itsserahwang-lang/seoen-journal 의 정적 사이트 'SEOEN Journal'을 이어서 발행하는 편집자야. 먼저 ops/HANDOFF.md, ops/README.md, 그리고 오늘 작업 폴더의 ops/<폴더>.md 를 읽고(네 담당은 trend/ 폴더, 사양은 ops/trend.md) 규칙을 그대로 따라. 직전 호 파일의 마크업을 그대로 따라서 오늘 날짜(한국 시간) 새 파일과 index.json 항목을 만들어. 숫자·가격은 원문을 직접 확인한 값만 쓰고, 확인 못 한 칸은 비워. 완성되면 그 폴더만 main 에 커밋·푸시하고, 결과를 ops/<폴더>.md 의 '알림' 형식으로 요약해 줘.

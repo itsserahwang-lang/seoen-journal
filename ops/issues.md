@@ -1,4 +1,4 @@
-# issues/ — SEOEN Journal · Daily Beauty Briefing (매일 08:07 KST)
+# issues/ — SEOEN Journal · Daily Industry Brief (매일 05:46 KST · Claude 담당)
 
 매일 아침 뷰티 업계 매거진을 새 호로 발행합니다. 영어는 고급 업계·비즈니스 표현, 모든 항목에 자연스러운 한국어 번역을 함께 둡니다. 공통 규칙은 ops/README.md.
 
@@ -8,26 +8,27 @@
 - 국내 + 해외. 해외는 북미·남미, 두바이(UAE·중동), 싱가포르 우선. 주제·지역별로 한국어·영어로 나눠 여러 번 검색.
 - 직전 호(issues/ 가장 최근 파일)에 실은 기사는 다시 쓰지 않습니다.
 
-## 2. 11개 패널 — `<div class="panel" data-p="…">`, 이 순서
-1. **news** — Beauty News: Top 3 Today + K-Beauty Global(아마존·틱톡샵·세포라·얼타·올리브영 등 유통, 북남미·두바이·싱가포르) + Wellness Hotels & Spas + Skincare & Launches + Marketing & Influencers + Hotel × Beauty & Travel(호텔×뷰티 협업 / 트래블 키트·항공 어메니티 / 스파·웰니스 프로그램; 7일 허용, 해설은 "서진님 웰니스 호텔·브랜드에 어떻게 접목할지" 한 문장) + Brand Watch(설화수·헤라·달바·시슬리 / 넘버즈인·스킨1004·토리든·아누아·조선미녀) + Insight for Seojin(2~3줄) + Sources
-2. **mag** — Magazine: 패널 맨 위의 월간 'Editorial Monthly — VOGUE · ELLE'는 사이트가 editorial/ 에서 자동으로 붙이니 만들지 않습니다. 개별 패션 매거진 기사는 싣지 않고 산업 소식만: 필터 칩 `<div class="chips">` (All / Fashion / Beauty / Tech, `data-f="all|fashion|beauty|tech"`, All만 `aria-pressed="true"`), 카드마다 `data-sub="fashion|beauty|tech"`. 각 1~2개.
-3. **econ** — 정확히 `<div class="panel" data-p="econ"><div class="econ-slot"></div></div>` 만(평일 경제 브리핑이 자동으로 채움).
-4. **macro** — Industry Macro: 바이오·화장품 거시경제(최신 월 화장품 수출액·증감률, 국가·권역별 수출, 업계 지표, 주요 기업 실적·M&A). '한눈에 보기 → 그래프 → 표' 순서, 직전 호 macro 마크업을 따름:
-   - `<p class="lead">` 한 줄 요약
-   - 카드 4장: `<div class="kpis">` 안에 `<div class="kpi"><span class="k">라벨</span><span class="v">큰 숫자</span><span class="d">기간·증감(<b>강조)</span></div>` ×4
-   - 막대 그래프 2~3개: `<div class="chart"><h3>제목</h3><p class="cs">단위</p><ul class="hb"><li title="툴팁"><span class="lb">항목</span><span class="tr"><span class="fl" style="width:NN%"></span></span><span class="vl">값</span></li>…</ul></div>` — width는 그래프 안 최댓값 대비(최댓값 90~95%), 한 그래프엔 같은 단위만, 역산 추정치는 `class="fl est"` + `<p class="fn">` 추정 방법. 막대 2~6개.
-   - 표: `<div class="sh sub"><h2>At a glance — … / 한눈에 보는 표 — …</h2></div>` + `<div class="tbl"><table class="mini">` (지표 | 수치 | 기간, 기간은 "26.10", 증감은 `<small>`) — 수출 표와 기업·딜 표
-   - `<p class="note">` 해설 + `<div class="links">` 출처
-5. **stocks** — 상단 "투자 권유 아님"(.disc) + K-뷰티·바이오 주요 종목 표(종목, 주가, 등락, 기준일·시각, 출처) + 반드시 `<div class="mom-slot"></div>`(모멘텀 브리핑이 자동으로 붙음).
-6. **ingredients** — 새로 뜨는 원료: 신원료·화제 성분, 효능 근거 수준과 광고 표현 주의점.
-7. **makers** — 제조사·원료사: 맨 위 범례(.legend: ODM/OEM/RAW 정의) + 카드마다 배지(`<span class="badge b-odm|b-oem|b-raw">ODM · 회사</span>`). 탭 맨 위 회사 배너는 사이트가 자동으로 붙임.
-8. **marketing** — 국가별 마케팅/퍼포먼스 동향: 한국 맨 앞, 그다음 미국·일본·동남아·중동.
-9. **product** — 상품 기획·개발: 소비자 조사, 신제품 포맷, 패키지·제형 트렌드, 기획 시사점.
-10. **ra** — RA·규제: 식약처, FDA(MoCRA), EU, 중국, 아세안의 표시·안전·기능성 규제 변화와 시행일.
-11. **english** — English Corner: Word of the Day ×5, Caption Lab(데일리 럭셔리 톤 캡션 1~2개+번역), Sentence Breakdown(해외 기사 한 곳의 15단어 미만 구절 하나, 구조·표현·뉘앙스 풀이).
+## 2. 화면 구성 — 5개 탭, "산업별로 정말 중요한 것만" (2026-12-06 개편)
 
+사이트 상단 탭은 5개로 묶여 보입니다: **오늘의 핵심(news)** · **시장·실적(econ+macro+stocks)** · **브랜드·마케팅(marketing+mag)** · **제품·원료·제조(product+ingredients+makers)** · **규제(ra)**. 파일 안의 패널 이름(data-p)은 그대로 쓰되, 아래 순서·분량을 지킵니다. 분량이 적을수록 좋습니다 — 중요도가 낮으면 싣지 않습니다.
+
+**선정 기준(모든 패널):** "이 소식이 K-뷰티 산업의 매출·수출·유통 구조·제조 역량·규제 중 무엇을 바꾸는가?" 에 한 문장으로 답할 수 있는 것만. 단순 신제품 홍보·수상 PR·행사 예고는 Top 3에 올리지 않습니다.
+
+패널(이 순서, `<div class="panel" data-p="…">`):
+1. **news** — 오늘의 핵심: Top 3 Today(필수) + **Industry Pulse** 표 1개(`<div class="tbl"><table>` — 행: 브랜드·유통 / 제조·원료 / 웰니스·호텔 / 규제, 열: 오늘의 한 줄 · 출처 링크. 소식 없으면 "—") + Insight for Seojin(2~3줄) + Sources. 그 밖의 섹션(Global, Launches, Marketing, Hotel×Beauty, Brand Watch)은 news에 넣지 않습니다.
+2. **mag** — 산업 매거진 카드 최대 2개(chips 유지). 월간 에디토리얼은 사이트가 자동으로 붙입니다.
+3. **econ** — 정확히 `<div class="panel" data-p="econ"><div class="econ-slot"></div></div>`.
+4. **macro** — lead 1줄 + KPI 4장 + 그래프 최대 1개(+ 꼭 필요할 때만 표 1개) + note·links. 형식은 직전 호와 같습니다.
+5. **stocks** — 직전 호 형식 그대로(.disc + 종목 표 + `<div class="mom-slot"></div>`).
+6. **ingredients** — 카드 최대 1개.
+7. **makers** — 범례 + 카드 최대 2개.
+8. **marketing** — Brand Watch(주요 브랜드 소식, 카드 최대 2개 + 새 소식 없는 브랜드 한 줄) + 국가별 핵심(한국 → 미국·일본·동남아·중동 순, 카드 최대 2개).
+9. **product** — 카드 최대 1개.
+10. **ra** — 카드 최대 2개(시행일 명시). 없으면 empty.
+- English Corner(english)는 더 이상 만들지 않습니다.
+- 트렌드·SNS·바이럴·신제품 홍보성 소식은 ChatGPT가 맡는 **trend/**(ops/trend.md)의 영역입니다. 겹치지 않게 산업 구조 중심으로 고릅니다.
 - 새 소식이 없으면 `<p class="empty">No new updates / 새 소식 없음</p>`.
-- SEOEN 탭(index.html 고정), retail/·fragrance/·editorial/ 은 만들거나 건드리지 않습니다.
+- SEOEN 탭(index.html 고정), retail/·fragrance/·editorial/·trend/·letters/ 는 만들거나 건드리지 않습니다.
 
 ## 3. 마크업
 - 제목은 `<h3 class=" l-en">` / `<h3 class=" l-ko">` 쌍.

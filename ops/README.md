@@ -7,11 +7,13 @@
 
 | 폴더 | 작업 | 사양 |
 |---|---|---|
-| issues/ | 데일리 뷰티 뉴스 브리핑 (매일) | ops/issues.md |
+| issues/ | 데일리 산업 브리핑 — 산업 핵심 (매일 05:46, Claude) | ops/issues.md |
 | econ/ | 평일 아침 경제 브리핑 — 공개 부분만 | ops/econ.md |
 | momentum/ | 모멘텀 로테이션 브리핑 (평일) | ops/momentum.md |
 | retail/ | 주간 유통 랭킹 (일요일) | ops/retail.md |
 | fragrance/ | 주간 프래그런스 룩북 (토요일) | ops/fragrance.md |
+| trend/ | 데일리 Trend Edit — SNS·바이럴·신제품·캠페인 (매일 09:00, ChatGPT) | ops/trend.md |
+| letters/ | 주간 Brand Letters — 브랜드 뉴스레터 키 컨셉·키 비주얼 (수요일) | ops/letters.md |
 | editorial/ | 월간 VOGUE · ELLE 에디토리얼 (매월 24일) | ops/editorial.md |
 
 ## 발행 절차 (G0–G5)
