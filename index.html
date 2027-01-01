@@ -2,7 +2,7 @@
 <html lang="en" data-mode="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#141619">
+<meta name="theme-color" content="#F3EFE8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -536,14 +536,34 @@ a.thl:hover .th .art,a.thl:focus-visible .th .art{transform:translateY(-3px);tra
 .english-archive ul{display:flex;flex-wrap:wrap;gap:12px 18px;padding:0;list-style:none}
 .english-archive a{text-decoration:underline;text-underline-offset:3px}
 .english-status:empty{display:none}
+
+/* 2027-01 light top menu + pill tabs */
+.sj-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-24px}
+.sj-logo{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:-.01em;color:var(--fg);text-decoration:none;white-space:nowrap}
+.sj-logo em{font-weight:400;font-style:italic}
+.sj-links{display:flex;align-items:center;gap:6px}
+.sj-links a{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap}
+.sj-links a.sj-pill{background:var(--fg);color:var(--bg);font-weight:700;padding:10px 18px}
+.sj-links a:focus-visible,.sj-logo:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.tabs{border-bottom:0}
+.tabs-in{gap:2px;padding-block:10px}
+.tabs a,.tabs a.t-brand{font-family:var(--body);font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);padding:7px 14px;border-radius:999px;border-bottom:0;white-space:nowrap}
+.tabs a.t-brand{color:var(--pastel)}
+.tabs a[aria-current="page"],.tabs a.t-brand[aria-current="page"]{background:color-mix(in srgb,var(--fg) 9%,transparent);color:var(--fg)}
+.tabs .t-sep{margin:8px 6px}
+.mast .brand{display:none}
+@media (max-width:480px){.sj-logo{font-size:22px}.sj-links{gap:2px}.sj-links a{font-size:13px;padding:8px 8px}.sj-links a.sj-pill{padding:9px 14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="seoen-sites" aria-label="서엔 사이트 이동">
-  <a href="./house/index.html">서엔 홈페이지 <span lang="en">SEOÉN</span></a>
-  <a href="https://seoen-seoul-archive.smilingbrass8.chatgpt.site#house">서엔 하우스 <span lang="en">House</span></a>
-</nav>
+<div class="sj-top">
+  <a class="sj-logo" href="#news" aria-label="SEOEN Journal 홈">SEOEN <em>journal</em></a>
+  <nav class="sj-links" aria-label="서엔 사이트 이동">
+    <a href="./house/index.html">홈페이지</a>
+    <a class="sj-pill" href="https://seoen-seoul-archive.smilingbrass8.chatgpt.site#house">서엔 하우스</a>
+  </nav>
+</div>
 <header class="mast">
   <div class="top"><span id="issueNo">Issue</span><span class="top-r"><span>Seoul 08:00 KST</span><button type="button" class="iconbtn" id="reloadBtn" aria-label="Refresh / 새로고침" title="Refresh / 새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></button><button type="button" class="iconbtn" id="exitBtn" aria-label="Exit / 나가기" title="Exit / 나가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div>
   <span class="brand">SEOEN Journal</span>
@@ -850,9 +870,9 @@ a.thl:hover .th .art,a.thl:focus-visible .th .art{transform:translateY(-3px);tra
 (function(){
  var root=document.documentElement,b=document.getElementById('themeBtn');
  function ap(t,save){if(['dark','light','pink','sky'].indexOf(t)<0)t='dark';root.setAttribute('data-theme',t);b.querySelector('.ic-dark').hidden=t!=='dark';b.querySelector('.ic-pink').hidden=t!=='light';b.querySelector('.ic-sky').hidden=t!=='pink';b.querySelector('.ic-light').hidden=t!=='sky';
-  var mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content={dark:'#141619',light:'#F3EFE8',pink:'#F5E1E8',sky:'#C9DFEE'}[t];if(save){try{localStorage.setItem('dbb-theme',t)}catch(e){}}}
- var t=null;try{t=localStorage.getItem('dbb-theme')}catch(e){}
- ap(t||'dark',false);
+  var mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content={dark:'#141619',light:'#F3EFE8',pink:'#F5E1E8',sky:'#C9DFEE'}[t];if(save){try{localStorage.setItem('sj-theme',t)}catch(e){}}}
+ var t=null;try{t=localStorage.getItem('sj-theme')}catch(e){}
+ ap(t||'light',false);
  b.addEventListener('click',function(){var c=root.getAttribute('data-theme');ap({dark:'light',light:'pink',pink:'sky',sky:'dark'}[c]||'dark',true)});
  (function(){try{var q=new URLSearchParams(location.search);if(q.has('r')){q.delete('r');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}}catch(e){}
  document.getElementById('reloadBtn').addEventListener('click',function(){this.classList.add('spin');var q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q.toString()+location.hash)})})();
